@@ -37,6 +37,7 @@ with pkgs.vimPlugins;
   noice-nvim
   persistence-nvim
   snacks-nvim
+  gitsigns-nvim
 ] ++ (with pkgs-yazi.vimPlugins; [ yazi-nvim ])
 ++ [
   (import ./codediff-nvim.nix {

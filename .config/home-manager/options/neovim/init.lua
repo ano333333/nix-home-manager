@@ -421,6 +421,44 @@ require("codediff").setup({
 })
 
 -- ========================================
+-- plugins(gitsigns.nvim)
+-- ========================================
+
+require("gitsigns").setup({
+  on_attach = function(bufnr)
+    local gs = require("gitsigns")
+    local function map(mode, l, r, desc)
+      keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
+    end
+
+    -- ]c/[cはtreesitter-textobjectsで使用しているため、]h/[hに割り当てる
+    map("n", "]h", function()
+      gs.nav_hunk("next")
+    end, "Next Hunk")
+    map("n", "[h", function()
+      gs.nav_hunk("prev")
+    end, "Prev Hunk")
+
+    map("n", "<leader>hs", gs.stage_hunk, "Stage Hunk")
+    map("n", "<leader>hr", gs.reset_hunk, "Reset Hunk")
+    map("v", "<leader>hs", function()
+      gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+    end, "Stage Hunk")
+    map("v", "<leader>hr", function()
+      gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+    end, "Reset Hunk")
+    map("n", "<leader>hS", gs.stage_buffer, "Stage Buffer")
+    map("n", "<leader>hR", gs.reset_buffer, "Reset Buffer")
+    map("n", "<leader>hp", gs.preview_hunk, "Preview Hunk")
+    map("n", "<leader>hb", function()
+      gs.blame_line({ full = true })
+    end, "Blame Line")
+    map("n", "<leader>tb", gs.toggle_current_line_blame, "Toggle Line Blame")
+    map({ "o", "x" }, "ih", gs.select_hunk, "Select Hunk")
+  end,
+})
+
+-- ========================================
 -- plugins(todo-comments.nvim)
 -- ========================================
 
