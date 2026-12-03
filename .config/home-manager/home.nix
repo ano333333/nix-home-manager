@@ -38,7 +38,8 @@ let
       "$HOME/.local/share/pencil/Pencil.AppImage" "$@"
   '';
 in {
-  imports = lib.optional (system == "x86_64-linux") ./agent-herness.nix;
+  imports = [ ./skills.nix ]
+    ++ lib.optional (system == "x86_64-linux") ./agent-herness.nix;
 
   nixpkgs = { config = { allowUnfree = true; }; };
 
@@ -192,14 +193,6 @@ in {
   home.file.".claude/statusline-command.sh".source = "${
       import ./options/claude-code-statusline.nix { inherit pkgs; }
     }/bin/claude-code-statusline";
-  home.file.".claude/skills" = {
-    source = ./skills;
-    recursive = true;
-  };
-  home.file.".agents/skills" = {
-    source = ./skills;
-    recursive = true;
-  };
   home.file.".pi/agent/extensions" = {
     source = "${piExtensions}/extensions";
     recursive = true;
