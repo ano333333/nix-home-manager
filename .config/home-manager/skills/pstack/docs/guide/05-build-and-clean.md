@@ -66,17 +66,17 @@ For prose, `/unslop` takes a target and any extra rules you have:
 
 You'll develop your own shorthand. The skill reads intent fine from terse prompts like `unslop that, tighten it`.
 
-## Strip the comments with `/no-comments`
+## Check the comments with `/meaningful-comments`
 
-Comments need their own pass, and not from the agent that wrote them. An author defends its comments the way you'd defend yours. So before review, hand them to fresh eyes:
+Comments need their own pass, and ideally not from the agent that wrote them. An author defends its comments the way you'd defend yours. So before review, hand them to fresh eyes:
 
 ```text
-/no-comments the diff
+/meaningful-comments the diff
 ```
 
-[`/no-comments`](../../.skills/no-comments/SKILL.md) spawns [Comment Sicko](../../agents/comment-sicko.md), a read-only reviewer with a short keep list: license headers, doc comments on a public API, links that explain what code can't, behavior forced by an external dependency you can't reshape. Everything else goes. A surprise in your own code gets no such pass. The comment comes back as a refactor flag, and `/no-comments` fixes the flags it accepts at the root cause. When a comment claims a constraint, "do not remove", the skill offers to encode the claim as a type, test, or lint. Either way, the comment comes out.
+[`/meaningful-comments`](../../.skills/meaningful-comments/SKILL.md) keeps the comments that carry what the code cannot: why the obvious way was rejected, contracts callers depend on, assumptions, caveats, and behavior forced from outside. It rewrites the rest to its rules, or deletes them. A claimed constraint such as "do not remove" gets an offer to encode it as a type, test, or lint. It also flags spots that need a comment and lack one.
 
-The division of labor is worth keeping straight. `/deslop` cleans slop out of the code, `/unslop` cleans it out of prose, and `/no-comments` hands the comments to a reviewer who didn't write them.
+The division of labor is worth keeping straight. `/deslop` cleans slop out of the code, `/unslop` cleans it out of prose, and `/meaningful-comments` keeps the comments that earn their place.
 
 **Pitfall:** cleanup is not optional polish. A diff with narrating comments and defensive dead weight reads as unfinished to reviewers, and the extra code is where the next bug hides. If the diff feels padded, say `deslop it` before you commit, not after review calls it out.
 
