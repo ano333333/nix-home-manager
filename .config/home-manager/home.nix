@@ -99,6 +99,7 @@ in {
       pkgs.tinymist
       pkgs.typstyle
       pkgs.clang-tools
+      pkgs.glsl_analyzer
 
       pkgs.stylua
       pkgs.gofumpt

@@ -359,6 +359,11 @@ function M.initLsp()
     end,
   })
   vim.lsp.enable("clangd")
+
+  -- ========================================
+  -- plugins(LSP/glsl_analyzer)
+  -- ========================================
+  vim.lsp.enable("glsl_analyzer")
 end
 
 return M
