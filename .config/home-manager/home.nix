@@ -14,6 +14,7 @@ let
   });
 
   playwrightCli = (import ./packages/playwright-cli.nix { inherit pkgs; });
+  tripoCli = import ./packages/tripo-cli.nix { inherit pkgs; };
   pi = import ./packages/pi.nix { inherit pkgs; };
   oh-my-mermaid = import ./packages/oh-my-mermaid.nix { inherit pkgs; };
   blender-mcp = import ./packages/blender-mcp.nix {
@@ -108,6 +109,7 @@ in {
       pkgs.biome
 
       playwrightCli
+      tripoCli
 
       # asdf内のpythonビルドが失敗するため、一時3.12をグローバルインストールする
       pkgs.python312
