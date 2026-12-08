@@ -97,6 +97,8 @@ return {
     -- ========================================
     -- その他
     -- ========================================
+    -- Kitty keyboardを有効にせず、Ctrl+EnterだけCSI-uで送信する
+    { key = "Enter", mods = "CTRL", action = act.SendString("\x1b[13;5u") },
     { key = "Enter", mods = "ALT", action = act.ToggleFullScreen },
     {
       key = "F",
