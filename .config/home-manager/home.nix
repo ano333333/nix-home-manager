@@ -242,6 +242,10 @@ in {
 
   # herdr
   home.file.".config/herdr/config.toml".source = ./options/herdr.toml;
+  home.file.".codex/hooks.json" = {
+    force = true;
+    source = ./options/codex-hooks.json;
+  };
 
   # yazi
   programs.yazi = {
