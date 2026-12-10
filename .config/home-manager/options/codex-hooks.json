@@ -9,6 +9,48 @@
             "type": "command"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.cargo/bin/sensor-coding-agent\" codex",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.cargo/bin/sensor-coding-agent\" codex",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.cargo/bin/sensor-coding-agent\" codex",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.cargo/bin/sensor-coding-agent\" codex",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
       }
     ]
   }
