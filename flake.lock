@@ -7,11 +7,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795859515,
-        "narHash": "sha256-dNzCU728ks4XtZ+x/QUxhLt4QxEP1Z0Qr8Z0jSnMy4w=",
+        "lastModified": 1796906451,
+        "narHash": "sha256-ayml5rBevzdpS76wVgvTavEUr1X34I7lp8k6aJYRH+0=",
         "ref": "refs/heads/main",
-        "rev": "d77094c2c4b702ba868960a9998ac5e4acbf9690",
-        "revCount": 19,
+        "rev": "ab05eab73ee0f2c5791df466c4d93df968c4dccf",
+        "revCount": 82,
         "type": "git",
         "url": "file:///home/ano3/agent-herness-test"
       },
