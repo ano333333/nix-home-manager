@@ -24,7 +24,7 @@ let
   claude-code = import ./packages/claude-code.nix { inherit pkgs; };
   codex = import ./packages/codex.nix {
     inherit pkgs;
-    inherit (pkgs-unstable) rustPlatform;
+    inherit (pkgs-unstable) rustPlatform aws-lc;
   };
   # pkgをx86_64-linuxの場合のみNixGLでラップする
   wrapNixGLWrapper = pkg:
