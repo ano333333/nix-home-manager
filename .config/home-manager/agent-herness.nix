@@ -10,5 +10,6 @@
     base_url = "https://nano-gpt.com/api/v1";
     key_env = "NANOGPT_API_KEY";
     default = "google/gemini-4-hydrogen";
+    supports_vision = true;
   };
 }
