@@ -39,9 +39,4 @@ with pkgs.vimPlugins;
   snacks-nvim
   gitsigns-nvim
 ] ++ (with pkgs-yazi.vimPlugins; [ yazi-nvim ])
-++ [
-  (import ./codediff-nvim.nix {
-    inherit pkgs;
-    inherit (pkgs-unstable) codediff-nvim;
-  })
-]
+++ (with pkgs-unstable; [ codediff-nvim ])
