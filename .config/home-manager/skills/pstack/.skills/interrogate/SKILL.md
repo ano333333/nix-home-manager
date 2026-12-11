@@ -22,7 +22,7 @@ Use arena Phase A step 4 to give each reviewer a separate worktree. Copy the sco
 
 ### Fixed CLI launch protocol
 
-Check `command -v claude` and `command -v codex` first. Use the commands below for every run. Claude uses the `opus` CLI alias; Codex uses `gpt-6-astra`. Do not pass Cursor model slugs to these CLIs or silently substitute models. Changing these selections requires an explicit user instruction.
+Check `command -v claude` and `command -v codex` first. Use the commands below for every run. Claude uses the `opus` CLI alias; Codex uses `gpt-6.2-astra`. Do not pass Cursor model slugs to these CLIs or silently substitute models. Changing these selections requires an explicit user instruction.
 
 Create an absolute `review_run` directory for evidence. Set `claude_worktree` and `codex_worktree` to the absolute worktree paths. Write the common brief to `$review_run/prompt.txt`. Its first line must be `Read <absolute-pstack-path>/worker.md before anything else.` Include the absolute pstack SKILL.md path, the scope and intent, the brief above, and this explicit override: quota exhaustion blocks the entire review until recovery; do not delegate, modify product code, or apply fixes. Repro files belong only in the reviewer's worktree.
 
@@ -36,7 +36,7 @@ Run each command in a separate background terminal job; capture its exit status 
     > "$review_run/claude.json" 2> "$review_run/claude.stderr"
 )
 
-codex exec --model gpt-6-astra -c 'model_reasoning_effort="high"' \
+codex exec --model gpt-6.2-astra -c 'model_reasoning_effort="low"' \
   --sandbox workspace-write --cd "$codex_worktree" --json \
   --output-last-message "$review_run/codex-report.txt" - \
   < "$review_run/prompt.txt" \
