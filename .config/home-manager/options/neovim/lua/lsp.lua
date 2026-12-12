@@ -364,6 +364,8 @@ function M.initLsp()
   -- plugins(LSP/glsl_analyzer)
   -- ========================================
   vim.lsp.enable("glsl_analyzer")
+
+  vim.o.exrc = true
 end
 
 return M
