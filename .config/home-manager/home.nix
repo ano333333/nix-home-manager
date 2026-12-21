@@ -22,6 +22,9 @@ let
     inherit (pkgs-blender) blender;
   };
   claude-code = import ./packages/claude-code.nix { inherit pkgs; };
+  # Nano Banana 3でパーツ分解し、Inochi2Dモデルを作るためのツール (skills/nb3-inochi2d)
+  nb3Inochi2dTools = import ./packages/nb3-inochi2d.nix { inherit pkgs; };
+  inochiCli = import ./packages/inochi-cli.nix { inherit pkgs; };
   codex = import ./packages/codex.nix {
     inherit pkgs;
     inherit (pkgs-unstable) rustPlatform aws-lc;
@@ -110,6 +113,7 @@ in {
 
       playwrightCli
       tripoCli
+      nb3Inochi2dTools
 
       # asdf内のpythonビルドが失敗するため、一時3.12をグローバルインストールする
       pkgs.python312
@@ -124,6 +128,8 @@ in {
         [ alsa-utils kooha steam rocketchat-desktop ] ++ [ pencilGuiLauncher
           (import ./packages/cspenguin.nix { inherit pkgs; })
         ]
+        # Inochi2D (nixpkgsのパッケージはLinuxのみ)
+        ++ map wrapNixGLWrapper [ inochiCli inochi-creator inochi-session ]
       else
         with pkgs; [ obsidian ])
       ++ (with llm-agents; [ ccusage opencode ccusage-codex ]);
