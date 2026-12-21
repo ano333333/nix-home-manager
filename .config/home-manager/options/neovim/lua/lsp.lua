@@ -365,6 +365,23 @@ function M.initLsp()
   -- ========================================
   vim.lsp.enable("glsl_analyzer")
 
+  -- ========================================
+  -- plugins(LSP/tlapm_lsp for TLA+)
+  -- (https://github.com/tlaplus/tlapm)
+  -- ========================================
+  vim.lsp.config("tlapm_lsp", {
+    cmd = { "tlapm_lsp", "--stdio" },
+    filetypes = { "tla" },
+    root_markers = { ".git" },
+    on_attach = function(client, bufnr)
+      vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
+      vim.lsp.completion.enable(true, client.id, bufnr, {
+        autotrigger = true,
+      })
+    end,
+  })
+  vim.lsp.enable("tlapm_lsp")
+
   vim.o.exrc = true
 end
 

@@ -25,6 +25,8 @@ let
   # Nano Banana 3でパーツ分解し、Inochi2Dモデルを作るためのツール (skills/nb3-inochi2d)
   nb3Inochi2dTools = import ./packages/nb3-inochi2d.nix { inherit pkgs; };
   inochiCli = import ./packages/inochi-cli.nix { inherit pkgs; };
+  # TLA+ Proof Manager（TLA+の言語サーバー tlapm_lsp を含む）
+  tlapm = import ./packages/tlapm.nix { inherit pkgs; };
   codex = import ./packages/codex.nix {
     inherit pkgs;
     inherit (pkgs-unstable) rustPlatform aws-lc;
@@ -104,6 +106,7 @@ in {
       pkgs.typstyle
       pkgs.clang-tools
       pkgs.glsl_analyzer
+      tlapm
 
       pkgs.stylua
       pkgs.gofumpt
